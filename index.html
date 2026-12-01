@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Царевич и Царевна — Приглашение</title>
+  <meta name="description" content="Свадебное приглашение в стиле русской сказки. Вся важная информация для гостей.">
+  <style>
+    :root {
+      --blue-deep: #1e3a5f;
+      --blue-mid: #3d6b9a;
+      --blue-soft: #e8f1fa;
+      --white: #ffffff;
+      --gold: #c9a86c;
+      --text: #1e3a5f;
+      --text-light: #4a6a8a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Georgia", "Times New Roman", serif;
+      background: var(--blue-soft);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Орнаментальные рамки */
+    .ornament-top,
+    .ornament-bottom {
+      height: 28px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--blue-deep) 0px,
+        var(--blue-deep) 8px,
+        var(--gold) 8px,
+        var(--gold) 10px,
+        transparent 10px,
+        transparent 16px
+      );
+      opacity: 0.85;
+    }
+
+    .ornament-bottom {
+      transform: rotate(180deg);
+    }
+
+    /* Общие стили секций */
+    section {
+      padding: 48px 20px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    h1, h2 {
+      font-weight: normal;
+      text-align: center;
+      color: var(--blue-deep);
+      line-height: 1.3;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 1.65rem;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    h2::after {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 2px;
+      background: var(--gold);
+      margin: 12px auto 0;
+    }
+
+    p {
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .subtitle {
+      font-size: 1.15rem;
+      color: var(--text-light);
+      margin-bottom: 28px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(180deg, var(--white) 0%, var(--blue-soft) 100%);
+      text-align: center;
+      padding-top: 36px;
+      padding-bottom: 40px;
+    }
+
+    .characters {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin: 24px 0;
+      font-size: 3.2rem;
+    }
+
+    .date-place {
+      background: var(--white);
+      border: 1px solid #c5d9ee;
+      border-radius: 16px;
+      padding: 20px;
+      margin: 20px 0;
+      box-shadow: 0 4px 16px rgba(30, 58, 95, 0.08);
+    }
+
+    .date-place strong {
+      display: block;
+      font-size: 1.3rem;
+      color: var(--blue-deep);
+      margin-bottom: 6px;
+    }
+
+    /* Кнопки */
+    .btn {
+      display: inline-block;
+      background: var(--blue-deep);
+      color: var(--white);
+      text-decoration: none;
+      padding: 16px 36px;
+      border-radius: 40px;
+      font-size: 1.1rem;
+      margin-top: 12px;
+      transition: background 0.2s;
+      min-width: 200px;
+    }
+
+    .btn:active {
+      background: var(--blue-mid);
+    }
+
+    /* Карточки */
+    .card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 12px rgba(30, 58, 95, 0.06);
+      border: 1px solid #dce8f5;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      color: var(--blue-deep);
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .timeline-item .time {
+      font-weight: bold;
+      color: var(--blue-mid);
+      min-width: 70px;
+      font-size: 1.05rem;
+    }
+
+    /* FAQ */
+    details {
+      background: var(--white);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      border: 1px solid #dce8f5;
+      overflow: hidden;
+    }
+
+    summary {
+      padding: 16px 18px;
+      cursor: pointer;
+      font-weight: bold;
+      list-style: none;
+      color: var(--blue-deep);
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      float: right;
+      font-size: 1.4rem;
+      color: var(--gold);
+    }
+
+    details[open] summary::after {
+      content: "–";
+    }
+
+    details p {
+      padding: 0 18px 16px;
+      text-align: left;
+      color: var(--text-light);
+    }
+
+    /* Форма */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    input, select, textarea {
+      padding: 14px 16px;
+      border: 1px solid #c5d9ee;
+      border-radius: 12px;
+      font-size: 16px;
+      font-family: inherit;
+      background: var(--white);
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    button[type="submit"] {
+      background: var(--blue-deep);
+      color: white;
+      border: none;
+      padding: 16px;
+      border-radius: 40px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    /* Футер */
+    footer {
+      text-align: center;
+      padding: 32px 20px 48px;
+      color: var(--text-light);
+      font-size: 0.95rem;
+    }
+
+    /* Мелкие украшения */
+    .fairy-note {
+      font-style: italic;
+      color: var(--blue-mid);
+      font-size: 1.05rem;
+    }
+
+    @media (min-width: 600px) {
+      section {
+        max-width: 560px;
+        padding: 56px 28px;
+      }
+      h1 { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ornament-top"></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="fairy-note">Жили-были Царевич и Царевна…</p>
+    <div class="characters">
+      <span>👑</span>
+      <span>👰</span>
+    </div>
+    <h1>Иван и Мария</h1>
+    <p class="subtitle">приглашают вас на свою свадьбу</p>
+
+    <div class="date-place">
+      <strong>15 июня 2026</strong>
+      <span>Воскресенье · начало в 16:00</span><br>
+      <span>усадьба «Сказка», подМосковье</span>
+    </div>
+
+    <a href="#rsvp" class="btn">Подтвердить участие</a>
+  </section>
+
+  <!-- ИСТОРИЯ -->
+  <section>
+    <h2>Как всё началось</h2>
+    <div class="card">
+      <p>Однажды Царевич встретил Царевну в самом сердце леса. С той поры они больше не расставались и решили сыграть самую красивую сказку — свадьбу.</p>
+      <p class="fairy-note">И вот уже скоро наступит тот самый день, когда все соберутся за одним столом.</p>
+    </div>
+  </section>
+
+  <!-- КЛЮЧЕВОЕ -->
+  <section>
+    <h2>Когда и где</h2>
+    <div class="card">
+      <h3>📅 Церемония</h3>
+      <p><strong>15 июня 2026, 16:00</strong><br>усадьба «Сказка»</p>
+    </div>
+    <div class="card">
+      <h3>🍽️ Банкет</h3>
+      <p><strong>с 18:00</strong><br>тот же дом, большой зал</p>
+    </div>
+    <div class="card">
+      <h3>📍 Адрес</h3>
+      <p>Московская область, деревня Сказочная, 12<br>
+         <a href="https://yandex.ru/maps/" style="color: var(--blue-mid);">Открыть на карте</a></p>
+    </div>
+  </section>
+
+  <!-- ПРОГРАММА -->
+  <section>
+    <h2>Программа дня</h2>
+    <div class="timeline-item">
+      <div class="time">15:30</div>
+      <div>Сбор гостей, приветственные напитки</div>
+    </div>
+    <div class="timeline-item">
+      <div class="time">16:00</div>
+      <div>Церемония</div>
+    </div>
+    <div class="timeline-item">
+      <div class="time">17:30</div>
+      <div>Фото и лёгкие закуски</div>
+    </div>
+    <div class="timeline-item">
+      <div class="time">18:00</div>
+      <div>Банкет и праздник</div>
+    </div>
+    <div class="timeline-item">
+      <div class="time">23:00</div>
+      <div>Завершение</div>
+    </div>
+  </section>
+
+  <!-- ДРЕСС-КОД -->
+  <section>
+    <h2>Дресс-код</h2>
+    <div class="card">
+      <p>Наряды в голубо-белых и светлых тонах, в духе русской сказки или лёгкой классики.</p>
+      <p>Белый цвет — только у невесты. Остальным — любые голубые, белые, пастельные оттенки.</p>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section id="rsvp">
+    <h2>Подтвердите участие</h2>
+    <p class="fairy-note">Пожалуйста, ответьте до 1 июня</p>
+    <form>
+      <input type="text" placeholder="Ваше имя" required>
+      <select required>
+        <option value="">Буду ли я?</option>
+        <option value="yes">Да, с радостью</option>
+        <option value="no">К сожалению, не смогу</option>
+      </select>
+      <input type="number" placeholder="Количество гостей" min="1" value="1">
+      <textarea placeholder="Пожелания или особенности питания (необязательно)"></textarea>
+      <button type="submit">Отправить ответ</button>
+    </form>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <h2>Частые вопросы</h2>
+    <details>
+      <summary>Можно ли с детьми?</summary>
+      <p>Наш праздник рассчитан на взрослых гостей. Будем благодарны, если вы сможете оставить малышей дома.</p>
+    </details>
+    <details>
+      <summary>Какой подарок лучше?</summary>
+      <p>Лучший подарок — ваше присутствие. Если захотите, можно вложить в конверт любую сумму на нашу мечту.</p>
+    </details>
+    <details>
+      <summary>Куда ехать и где парковка?</summary>
+      <p>Парковка свободная на территории усадьбы. При необходимости подскажем трансфер.</p>
+    </details>
+  </section>
+
+  <div class="ornament-bottom"></div>
+
+  <footer>
+    С любовью, Иван и Мария<br>
+    До встречи в сказке!
+  </footer>
+
+  <script>
+    // Простая обработка формы (пока только алерт)
+    document.querySelector('form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Спасибо! Ваш ответ принят. До встречи на свадьбе!');
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
